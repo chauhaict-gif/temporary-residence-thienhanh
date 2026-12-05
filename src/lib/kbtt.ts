@@ -1,6 +1,6 @@
 import "server-only";
 
-const KBTT_API = "https://api-kbtt.xuatnhapcanh.gov.vn";
+const KBTT_API = "https://api-tbltkbtt.bocongan.gov.vn";
 
 type TokenResponse = {
   code: string;
@@ -31,9 +31,13 @@ function requiredEnv(name: string) {
 }
 
 async function parseResponse<T>(response: Response): Promise<KbttResponse<T>> {
-  const body = (await response.json().catch(() => null)) as KbttResponse<T> | null;
+  const body = (await response
+    .json()
+    .catch(() => null)) as KbttResponse<T> | null;
   if (!response.ok) {
-    throw new Error(body?.message || `KBTT trả về lỗi HTTP ${response.status}.`);
+    throw new Error(
+      body?.message || `KBTT trả về lỗi HTTP ${response.status}.`,
+    );
   }
   if (!body) throw new Error("KBTT trả về dữ liệu không hợp lệ.");
   if (body.code && body.code !== "200") {
@@ -42,7 +46,11 @@ async function parseResponse<T>(response: Response): Promise<KbttResponse<T>> {
   return body;
 }
 
-async function oauthRequest(path: string, init: RequestInit, basicAuth: string) {
+async function oauthRequest(
+  path: string,
+  init: RequestInit,
+  basicAuth: string,
+) {
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Basic ${basicAuth}`);
   return fetch(`${KBTT_API}${path}`, {
@@ -73,7 +81,11 @@ export async function createSession() {
     throw new Error("KBTT không trả về token hợp lệ.");
   }
   session = result.data;
-  return { connected: true, expiresAt: session.Exp, facilityId: session.CsltId };
+  return {
+    connected: true,
+    expiresAt: session.Exp,
+    facilityId: session.CsltId,
+  };
 }
 
 async function getSession() {
@@ -117,11 +129,15 @@ export async function getCatalog(path: string) {
   return parseResponse(response);
 }
 
-export async function submitDeclaration(kind: "foreign" | "vietnamese", payload: unknown[]) {
+export async function submitDeclaration(
+  kind: "foreign" | "vietnamese",
+  payload: unknown[],
+) {
   const activeSession = await getSession();
-  const path = kind === "foreign"
-    ? "/client-service/kbtt/kbtt-3th"
-    : "/client-service/kbtt-vn/kbtt-3th";
+  const path =
+    kind === "foreign"
+      ? "/client-service/kbtt/kbtt-3th"
+      : "/client-service/kbtt-vn/kbtt-3th";
   const response = await fetch(`${KBTT_API}${path}`, {
     method: "POST",
     headers: {
