@@ -20,8 +20,6 @@ Open <http://localhost:3000>.
 
 ## Connect to KBTT
 
-The app is based on the KBTT integration guide in `../TaiLieu/` and calls the API from Next.js server routes. Before connecting, fill these variables in `.env` and restart the dev server:
-
 - `KBTT_USERNAME` and `KBTT_PASSWORD`: your accommodation account.
 - `KBTT_TOKEN_BASIC_AUTH`: the API 1 Basic credential from the guide, without the `Basic ` prefix.
 - `KBTT_SESSION_BASIC_AUTH`: the API 2 and 3 Basic credential from the guide, without the `Basic ` prefix.
